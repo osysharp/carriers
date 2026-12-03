@@ -6,8 +6,8 @@ using Osysharp.Shipping;
 // The key from PostNord's developer portal. It travels as the `apikey` query parameter.
 app.Secrets = [ new Secret("PostNordApiKey") ];
 
-PostNordParty Warehouse() {
-  return new PostNordParty { Name = "Your Shop", Street = "Storgatan 1", PostCode = "11122",
+PostNordClient.Party Warehouse() {
+  return new PostNordClient.Party { Name = "Your Shop", Street = "Storgatan 1", PostCode = "11122",
                              City = "Stockholm", Country = "SE" };
 }
 
@@ -17,15 +17,15 @@ PostNordClient PostNord() {
 }
 
 /// Book a parcel to a service point the customer chooses (MyPack Collect) and get the label to print.
-PostNordLabel BookParcel(string reference, PostNordParty recipient, int weightGrams) {
-  return PostNord().Book(new PostNordBooking {
+PostNordClient.Label BookParcel(string reference, PostNordClient.Party recipient, int weightGrams) {
+  return PostNord().Book(new PostNordClient.Booking {
     ServiceCode = "19", Reference = reference, Sender = Warehouse(), Recipient = recipient,
     WeightGrams = weightGrams,
   });
 }
 
 /// Where is it now? The label's ItemId is what you ask about.
-PostNordTrackedShipment? WhereIs(string itemId) { return PostNord().Track(itemId); }
+PostNordClient.TrackedShipment? WhereIs(string itemId) { return PostNord().Track(itemId); }
 
 /// …or as a delivery provider beside any other, for an app on the Osysharp.Shipping contract —
 /// the shop kit, for one. Prices are yours: PostNord's API does not quote consumer prices.

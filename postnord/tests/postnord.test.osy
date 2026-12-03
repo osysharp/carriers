@@ -4,7 +4,7 @@ using Osysharp.Carriers.PostNord;
 
 PostNordDelivery Carrier() {
   return new PostNordDelivery { ApiKey = "k", CustomerNumber = "1111111111", Test = true, HomePrice = 6900, CollectPrice = 4900,
-    FreeFrom = 100000, Sender = new PostNordParty { Name = "Shop", Street = "Terminalvägen 14", PostCode = "17173", City = "Solna", Country = "SE" } };
+    FreeFrom = 100000, Sender = new PostNordClient.Party { Name = "Shop", Street = "Terminalvägen 14", PostCode = "17173", City = "Solna", Country = "SE" } };
 }
 
 [Test]
@@ -242,7 +242,7 @@ void an_age_limited_parcel_postnord_cannot_check_is_refused_and_nothing_is_booke
   Assert.Empty(posted);
   // The client on its own refuses an age PostNord does not take.
   var client = new PostNordClient { ApiKey = "k", CustomerNumber = "1" };
-  var odd = Assert.Throws<ExternalServiceException>(() => client.Book(new PostNordBooking { Reference = "X", AgeCheck = 19 }));
+  var odd = Assert.Throws<ExternalServiceException>(() => client.Book(new PostNordClient.Booking { Reference = "X", AgeCheck = 19 }));
   Assert.Contains("16, 18 or 20", odd.Message);
   Assert.Empty(posted);
 }

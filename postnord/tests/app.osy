@@ -2,7 +2,7 @@
 app PostNordKitTests {
   model "model/**/*.osy";
   tests "**/*.test.osy";
-  use Osysharp.Carriers.PostNord@0 { egress "api2.postnord.com"; egress "atapi2.postnord.com"; }
+  use Osysharp.Carriers.PostNord@1 { egress "api2.postnord.com"; egress "atapi2.postnord.com"; }
   use Osysharp.Shipping@0;
   use Osysharp.Http;
 }

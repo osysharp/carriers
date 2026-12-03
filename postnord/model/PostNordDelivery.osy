@@ -8,7 +8,7 @@ using Osysharp.Shipping;
 /// the parcel and answers its tracking number, its tracking link and its PDF label.
 ///
 ///     new PostNordDelivery { ApiKey = Secret.PostNordApiKey, CustomerNumber = "…",
-///                            Sender = new PostNordParty { Name = "…", Street = "…", PostCode = "…", City = "…", Country = "SE" },
+///                            Sender = new PostNordClient.Party { Name = "…", Street = "…", PostCode = "…", City = "…", Country = "SE" },
 ///                            HomePrice = 6900, CollectPrice = 4900 }
 public class PostNordDelivery : IDeliveryProvider {
   public string Key { get; set; } = "postnord";
@@ -19,7 +19,7 @@ public class PostNordDelivery : IDeliveryProvider {
   /// PostNord's acceptance-test API (`atapi2.postnord.com`). Test keys work only there.
   public bool Test = false;
   /// Who the parcels come from — printed on every label.
-  public PostNordParty Sender = new PostNordParty();
+  public PostNordClient.Party Sender = new PostNordClient.Party();
   /// ISO 3166 alpha-2 codes it delivers to. Empty: the Nordic countries PostNord serves.
   public List<string> Countries = ["SE", "DK", "NO", "FI"];
   /// Minor units. Zero leaves an option out.
@@ -74,7 +74,7 @@ public class PostNordDelivery : IDeliveryProvider {
 
   /// PostNord's opening hours as a customer reads them, days with the same hours run together:
   /// "Mon–Fri 08:00–21:00, Sat–Sun 10:00–18:00". "" when PostNord gave none.
-  public string OpeningHoursText(PostNordOpeningHours? hours) {
+  public string OpeningHoursText(PostNordClient.OpeningHours? hours) {
     if (hours == null) { return ""; }
     List<string> days = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"];
     List<string> names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -124,17 +124,17 @@ public class PostNordDelivery : IDeliveryProvider {
     var service = request.OptionId == "home" ? "17" : "19";
     // Checked before booking: a parcel PostNord cannot age-check is not booked at all.
     var ageCheck = AgeCheckFor(request.MinimumAge, service, request.To.Country);
-    var label = Client().Book(new PostNordBooking {
+    var label = Client().Book(new PostNordClient.Booking {
       ServiceCode = service, AgeCheck = ageCheck,
       Reference = request.Reference, Sender = request.SendFrom == null ? Sender : PartyOf(request.SendFrom!), WeightGrams = request.WeightGrams,
       Customs = request.Customs, ExporterId = request.ExporterId, Postage = request.Postage,
-      Recipient = new PostNordParty {
+      Recipient = new PostNordClient.Party {
         Name = request.To.Name, Street = request.To.Street, PostCode = request.To.PostCode, City = request.To.City,
         Country = request.To.Country, Email = request.To.Email, Phone = request.To.Phone,
       },
       ServicePointId = point == null ? "" : point.Id,
-      ServicePoint = point == null ? new PostNordParty()
-        : new PostNordParty { Name = point.Name, Street = point.Street, PostCode = point.PostCode, City = point.City,
+      ServicePoint = point == null ? new PostNordClient.Party()
+        : new PostNordClient.Party { Name = point.Name, Street = point.Street, PostCode = point.PostCode, City = point.City,
                               Country = point.Country == "" ? request.To.Country : point.Country },
     });
     return new Shipment { TrackingNumber = label.ItemId, TrackingUrl = label.TrackingUrl, Label = label.Pdf };
@@ -143,8 +143,8 @@ public class PostNordDelivery : IDeliveryProvider {
   public bool MakesLabels() { return true; }
 
   /// An address in PostNord's shape — a parcel sent from somewhere other than `Sender`.
-  PostNordParty PartyOf(DeliveryAddress a) {
-    return new PostNordParty { Name = a.Name, Street = a.Street, PostCode = a.PostCode, City = a.City, Country = a.Country,
+  PostNordClient.Party PartyOf(DeliveryAddress a) {
+    return new PostNordClient.Party { Name = a.Name, Street = a.Street, PostCode = a.PostCode, City = a.City, Country = a.Country,
                                Email = a.Email, Phone = a.Phone };
   }
 
@@ -152,7 +152,7 @@ public class PostNordDelivery : IDeliveryProvider {
 
   /// PostNord comes to the shop (`Sender`) on the day for the parcels.
   public PickupBooking? BookPickup(PickupRequest request) {
-    var id = Client().BookPickup(new PostNordPickup { Reference = request.Reference, Date = request.Date,
+    var id = Client().BookPickup(new PostNordClient.Pickup { Reference = request.Reference, Date = request.Date,
                                                       From = request.SendFrom == null ? Sender : PartyOf(request.SendFrom!),
                                                       Parcels = request.Parcels, WeightGrams = request.WeightGrams,
                                                       ItemIds = request.TrackingNumbers });

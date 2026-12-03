@@ -1,0 +1,96 @@
+# restructure.plan — Osysharp.Carriers.PostNord
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 24 declarations: 22 given a home (0 as instance members, 0 beside their type), 0 tied, 0 with no home, 2 stay.
+# names: 22 renamed, 0 need a name, 0 keep theirs.
+
+## dependents — 1 project uses the package: read for what they name, rewritten by --apply, checked and tested with it
+../../Apps/grounds-and-grapes  app
+
+## docs — 2 pages read, 10 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+../../Docs/reference/project/secret-sinks.md
+README.md
+# left untouched, does not parse as Osy#: ../../Docs/reference/project/secret-sinks.md:27
+# left untouched, does not parse as Osy#: ../../Docs/reference/project/secret-sinks.md:35
+# left untouched, does not parse as Osy#: ../../Docs/reference/project/secret-sinks.md:97
+# left untouched, does not parse as Osy#: README.md:23
+# left untouched, does not parse as Osy#: README.md:39
+
+## prose that may name a moved declaration — bare words, not rewritten: read each, and rewrite the ones that mean it
+# ../../Apps/grounds-and-grapes/locales/ar.osy:1354: PostNordParty
+# ../../Apps/grounds-and-grapes/locales/sv.osy:1465: PostNordParty
+# model/PostNordDelivery.osy:11: PostNordParty
+
+## homes — name, kind, home, as; why; how many references name it
+PostNordAddress               class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordBooking               class     -> PostNordClient      nested class        # pinned · 7 references in 4 files
+PostNordBookingResponse       class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordBookingResult         class     -> PostNordClient      nested class        # its users · 3 references in 1 file
+PostNordId                    class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordIdInformation         class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordLabel                 class     -> PostNordClient      nested class        # its users · 3 references in 2 files
+PostNordLabelPrintout         class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordOpeningHours          class     -> PostNordClient      nested class        # pinned · 2 references in 2 files
+PostNordOpeningTime           class     -> PostNordClient      nested class        # pinned · 1 reference in 1 file
+PostNordParty                 class     -> PostNordClient      nested class        # pinned · 21 references in 5 files
+PostNordPickup                class     -> PostNordClient      nested class        # pinned · 3 references in 2 files
+PostNordPrintout              class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordReturn                class     -> PostNordClient      nested class        # its users · 2 references in 1 file
+PostNordServicePoint          class     -> PostNordClient      nested class        # its users · 3 references in 2 files
+PostNordServicePointList      class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordServicePointResponse  class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordStatusText            class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordTrackedShipment       class     -> PostNordClient      nested class        # its users · 3 references in 3 files
+PostNordTrackingInformation   class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordTrackingResponse      class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+PostNordUrl                   class     -> PostNordClient      nested class        # its users · 1 reference in 1 file
+
+## stays
+PostNordClient                class     # a class with behaviour stays its own type
+PostNordDelivery              class     # a class with behaviour stays its own type
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads or a caller passes null, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+
+## pins
+pin PostNordBooking -> PostNordClient
+pin PostNordOpeningHours -> PostNordClient
+pin PostNordOpeningTime -> PostNordClient
+pin PostNordParty -> PostNordClient
+pin PostNordPickup -> PostNordClient
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.
+PostNordAddress               PostNordClient.PostNordAddress               PostNordClient.Address                       # needs a name: one word (candidate `Address`); yours
+PostNordBooking               PostNordClient.PostNordBooking               PostNordClient.Booking                       # needs a name: one word (candidate `Booking`); yours
+PostNordBookingResponse       PostNordClient.BookingResponse               PostNordClient.BookingResponse
+PostNordBookingResult         PostNordClient.BookingResult                 PostNordClient.BookingResult
+PostNordId                    PostNordClient.PostNordId                    PostNordClient.Identifier                    # needs a name: one word (candidate `Id`); yours
+PostNordIdInformation         PostNordClient.IdInformation                 PostNordClient.IdInformation
+PostNordLabel                 PostNordClient.PostNordLabel                 PostNordClient.Label                         # needs a name: one word (candidate `Label`); yours
+PostNordLabelPrintout         PostNordClient.LabelPrintout                 PostNordClient.LabelPrintout
+PostNordOpeningHours          PostNordClient.OpeningHours                  PostNordClient.OpeningHours
+PostNordOpeningTime           PostNordClient.OpeningTime                   PostNordClient.OpeningTime
+PostNordParty                 PostNordClient.PostNordParty                 PostNordClient.Party                         # needs a name: one word (candidate `Party`); yours
+PostNordPickup                PostNordClient.PostNordPickup                PostNordClient.Pickup                        # needs a name: one word (candidate `Pickup`); yours
+PostNordPrintout              PostNordClient.PostNordPrintout              PostNordClient.Printout                      # needs a name: one word (candidate `Printout`); yours
+PostNordReturn                PostNordClient.PostNordReturn                PostNordClient.BookedReturn                  # needs a name: one word (candidate `Return`); yours
+PostNordServicePoint          PostNordClient.ServicePoint                  PostNordClient.ServicePoint
+PostNordServicePointList      PostNordClient.ServicePointList              PostNordClient.ServicePointList
+PostNordServicePointResponse  PostNordClient.ServicePointResponse          PostNordClient.ServicePointResponse
+PostNordStatusText            PostNordClient.StatusText                    PostNordClient.StatusText
+PostNordTrackedShipment       PostNordClient.TrackedShipment               PostNordClient.TrackedShipment
+PostNordTrackingInformation   PostNordClient.TrackingInformation           PostNordClient.TrackingInformation
+PostNordTrackingResponse      PostNordClient.TrackingResponse              PostNordClient.TrackingResponse
+PostNordUrl                   PostNordClient.PostNordUrl                   PostNordClient.Link                          # needs a name: the name of one of its own members (`Url`): a member may not be named as the type it is in; yours

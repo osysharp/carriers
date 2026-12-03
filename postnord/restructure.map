@@ -1,0 +1,24 @@
+# restructure.map — written by `osy restructure --apply`: old key -> new key, one line per moved declaration.
+# Read by the deploy and by repository checks that key by name. Keep it until the deployed move has passed them.
+Osysharp.Carriers.PostNord.PostNordAddress -> Osysharp.Carriers.PostNord.PostNordClient.Address
+Osysharp.Carriers.PostNord.PostNordBooking -> Osysharp.Carriers.PostNord.PostNordClient.Booking
+Osysharp.Carriers.PostNord.PostNordBookingResponse -> Osysharp.Carriers.PostNord.PostNordClient.BookingResponse
+Osysharp.Carriers.PostNord.PostNordBookingResult -> Osysharp.Carriers.PostNord.PostNordClient.BookingResult
+Osysharp.Carriers.PostNord.PostNordId -> Osysharp.Carriers.PostNord.PostNordClient.Identifier
+Osysharp.Carriers.PostNord.PostNordIdInformation -> Osysharp.Carriers.PostNord.PostNordClient.IdInformation
+Osysharp.Carriers.PostNord.PostNordLabel -> Osysharp.Carriers.PostNord.PostNordClient.Label
+Osysharp.Carriers.PostNord.PostNordLabelPrintout -> Osysharp.Carriers.PostNord.PostNordClient.LabelPrintout
+Osysharp.Carriers.PostNord.PostNordOpeningHours -> Osysharp.Carriers.PostNord.PostNordClient.OpeningHours
+Osysharp.Carriers.PostNord.PostNordOpeningTime -> Osysharp.Carriers.PostNord.PostNordClient.OpeningTime
+Osysharp.Carriers.PostNord.PostNordParty -> Osysharp.Carriers.PostNord.PostNordClient.Party
+Osysharp.Carriers.PostNord.PostNordPickup -> Osysharp.Carriers.PostNord.PostNordClient.Pickup
+Osysharp.Carriers.PostNord.PostNordPrintout -> Osysharp.Carriers.PostNord.PostNordClient.Printout
+Osysharp.Carriers.PostNord.PostNordReturn -> Osysharp.Carriers.PostNord.PostNordClient.BookedReturn
+Osysharp.Carriers.PostNord.PostNordServicePoint -> Osysharp.Carriers.PostNord.PostNordClient.ServicePoint
+Osysharp.Carriers.PostNord.PostNordServicePointList -> Osysharp.Carriers.PostNord.PostNordClient.ServicePointList
+Osysharp.Carriers.PostNord.PostNordServicePointResponse -> Osysharp.Carriers.PostNord.PostNordClient.ServicePointResponse
+Osysharp.Carriers.PostNord.PostNordStatusText -> Osysharp.Carriers.PostNord.PostNordClient.StatusText
+Osysharp.Carriers.PostNord.PostNordTrackedShipment -> Osysharp.Carriers.PostNord.PostNordClient.TrackedShipment
+Osysharp.Carriers.PostNord.PostNordTrackingInformation -> Osysharp.Carriers.PostNord.PostNordClient.TrackingInformation
+Osysharp.Carriers.PostNord.PostNordTrackingResponse -> Osysharp.Carriers.PostNord.PostNordClient.TrackingResponse
+Osysharp.Carriers.PostNord.PostNordUrl -> Osysharp.Carriers.PostNord.PostNordClient.Link

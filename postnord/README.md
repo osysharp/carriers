@@ -11,7 +11,7 @@ any app built on the `Osysharp.Shipping` contract — the shop kit, for one — 
 
 ```osy
 app MyShop {
-  use Osysharp.Carriers.PostNord@0 { egress "api2.postnord.com"; }
+  use Osysharp.Carriers.PostNord@1 { egress "api2.postnord.com"; }
   use Osysharp.Shipping@0;
   use Osysharp.Http;
 }
@@ -22,7 +22,7 @@ As a delivery provider, beside any others your app lists:
 ```osy
 new PostNordDelivery {
   ApiKey = Secret.PostNordApiKey, CustomerNumber = "1234567890",
-  Sender = new PostNordParty { Name = "Your Shop", Street = "Storgatan 1", PostCode = "11122", City = "Stockholm", Country = "SE" },
+  Sender = new PostNordClient.Party { Name = "Your Shop", Street = "Storgatan 1", PostCode = "11122", City = "Stockholm", Country = "SE" },
   CollectPrice = 4900, HomePrice = 6900, FreeFrom = 100000,
 }
 ```
@@ -37,7 +37,7 @@ The client on its own:
 
 ```osy
 var postnord = new PostNordClient { ApiKey = Secret.PostNordApiKey, CustomerNumber = "1234567890" };
-var label = postnord.Book(new PostNordBooking { ServiceCode = "19", Reference = "A-1041", Sender = …, Recipient = …, WeightGrams = 1200 });
+var label = postnord.Book(new PostNordClient.Booking { ServiceCode = "19", Reference = "A-1041", Sender = …, Recipient = …, WeightGrams = 1200 });
 var where = postnord.Track(label.ItemId);
 var points = postnord.NearestServicePoints("SE", "11122", "Stockholm", "Storgatan");
 ```
@@ -47,7 +47,7 @@ var points = postnord.NearestServicePoints("SE", "11122", "Stockholm", "Storgata
 A parcel that may only be handed to someone of an age (`ShipmentRequest.MinimumAge` — wine, say) is booked with
 PostNord's **Age Check** (Ålderskontroll), additional service **`D8`**, and the age as a reference on the parcel itself,
 of type **`ZAG`**. PostNord takes only 16, 18 or 20, so an age between them is booked at the next one up (17 → 18). On
-the client, `PostNordBooking.AgeCheck = 20` does the same.
+the client, `PostNordClient.Booking.AgeCheck = 20` does the same.
 
 PostNord offers D8 only on parcels delivered in **Sweden**, with MyPack Home (17) and MyPack Collect (19), booked on a
 Swedish customer number (`Z12`; for Home also a Danish one, `Z11`). An age-limited parcel it cannot check — to Norway,

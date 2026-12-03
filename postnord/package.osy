@@ -7,10 +7,11 @@
 // ⚑ AUTHENTICATION IS AN API KEY IN THE QUERY STRING (`apikey=`), from PostNord's developer portal. The key is a field
 //   on the client, so the app names its own secret.
 package Osysharp.Carriers.PostNord {
-  version "0.2.0";
-  minPlatform "0.14.0";
+  version "1.0.0";
+  minPlatform "0.27.1";
   summary     "PostNord parcels — booking with a PDF label, track & trace, service points, and a delivery provider.";
   model "model/*.osy";
+  layout "Osysharp.Carriers.PostNord" members;
   use Osysharp.Http;
   use Osysharp.Shipping@0;
   // The production host; the acceptance-test host is the app's to grant when it uses `Test = true`.
