@@ -91,8 +91,8 @@ void tracking_asks_the_shops_carriers_and_reads_the_status() {
 
 [Test]
 void shippos_statuses_read_in_the_contracts_words() {
-  Assert.Equal(DeliveryState.Booked, ShippoState("PRE_TRANSIT"));
-  Assert.Equal(DeliveryState.Returned, ShippoState("RETURNED"));
+  Assert.Equal(DeliveryState.Booked, ShippoDelivery.StateOf("PRE_TRANSIT"));
+  Assert.Equal(DeliveryState.Returned, ShippoDelivery.StateOf("RETURNED"));
 }
 
 [Test]

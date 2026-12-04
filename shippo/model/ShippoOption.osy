@@ -1,0 +1,20 @@
+namespace Osysharp.Carriers.Shippo;
+
+/// One way to deliver the shop offers through Shippo: a carrier's service level, at the shop's price.
+public class ShippoOption {
+  /// The shop's own id for it ("usps-priority").
+  public string Id = "";
+  public string Label = "";
+  public string Description = "";
+  /// Shippo's carrier account id (from the Shippo dashboard) and its service level token ("usps_priority").
+  public string CarrierAccount = "";
+  public string ServiceLevel = "";
+  /// Shippo's carrier token ("usps", "ups", "fedex") — what tracking asks by.
+  public string Carrier = "";
+  /// Minor units, what the customer pays.
+  public long Price = 0;
+  /// ISO 3166 alpha-2 codes it goes to. Empty: anywhere.
+  public List<string> Countries = [];
+  public int? DaysMin;
+  public int? DaysMax;
+}

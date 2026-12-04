@@ -13,7 +13,7 @@ under [Osysharp.Shipping](https://osyrin.com/templates/kits/shipping/). The US c
 
 ```osy
 // app.osy
-use Osysharp.Carriers.Shippo@1 { egress "api.goshippo.com"; egress "shippo-delivery.s3.amazonaws.com"; }
+use Osysharp.Carriers.Shippo@2 { egress "api.goshippo.com"; egress "shippo-delivery.s3.amazonaws.com"; }
 ```
 
 ```osy
@@ -35,7 +35,7 @@ A test key (`shippo_test_…`) buys free test labels.
 
 ## How it is built
 
-`model/api/` is Shippo's own API, **generated with `osy import-api`** from its published OpenAPI spec
+`model/Tracking/` and `model/Transactions/` are Shippo's own API, **generated with `osy import-api`** from its published OpenAPI spec
 (`https://docs.goshippo.com/spec/shippoapi/public-api.yaml`), one namespace per area and ordinary source from then on.
 Two lines are set by hand: the `Authorization` header is `ShippoToken <key>` as the spec's `x-token-prefix` says, and
 the two clients are named `TransactionsClient` and `TrackingClient`. The tests run against a stubbed Shippo that answers

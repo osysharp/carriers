@@ -1,0 +1,39 @@
+# Osysharp.Carriers.Shippo — changes
+
+## 2.0.0
+- Grouped into classes (`osy restructure`). Calls move:
+  - `ShippoState(…)` → `ShippoDelivery.StateOf(…)`
+  - `ServiceLevelWithParent` → `TrackingClient.ServiceLevelWithParent` (a class)
+  - `ServiceLevelWithParentParentServicelevel` → `TrackingClient.ServiceLevelWithParentParentServicelevel` (a class)
+  - `TrackingStatusFromLocation` → `TrackingClient.TrackingStatusFromLocation` (a class)
+  - `TrackingStatusLocation` → `TrackingClient.TrackingStatusLocation` (a class)
+  - `TrackingStatusSubstatus` → `TrackingClient.TrackingStatusSubstatus` (a class)
+  - `TrackingStatusToLocation` → `TrackingClient.TrackingStatusToLocation` (a class)
+  - `Alcohol` → `TransactionsClient.Alcohol` (a class)
+  - `Billing` → `TransactionsClient.Billing` (a class)
+  - `COD` → `TransactionsClient.COD` (a class)
+  - `CreateTransactionInput` → `TransactionsClient.CreateTransactionInput` (a class)
+  - `CustomerReference` → `TransactionsClient.CustomerReference` (a class)
+  - `DangerousGoodsObject` → `TransactionsClient.DangerousGoodsObject` (a class)
+  - `DepartmentNumber` → `TransactionsClient.DepartmentNumber` (a class)
+  - `DryIce` → `TransactionsClient.DryIce` (a class)
+  - `Insurance` → `TransactionsClient.Insurance` (a class)
+  - `InvoiceNumber` → `TransactionsClient.InvoiceNumber` (a class)
+  - `PoNumber` → `TransactionsClient.PoNumber` (a class)
+  - `ResponseMessage` → `TransactionsClient.ResponseMessage` (a class)
+  - `RmaNumber` → `TransactionsClient.RmaNumber` (a class)
+  - `ShipmentCreateRequest` → `TransactionsClient.ShipmentCreateRequest` (a class)
+  - `ShipmentExtra` → `TransactionsClient.ShipmentExtra` (a class)
+  - `ShippoAddressJson` → `TransactionsClient.AddressJson` (a class)
+  - `ShippoCustomsItemJson` → `TransactionsClient.CustomsItemJson` (a class)
+  - `ShippoCustomsJson` → `TransactionsClient.CustomsJson` (a class)
+  - `ShippoExporterJson` → `TransactionsClient.ExporterJson` (a class)
+  - `ShippoParcelJson` → `TransactionsClient.ParcelJson` (a class)
+  - `Transaction` → `TransactionsClient.Transaction` (a class)
+  - `TransactionCreatedBy` → `TransactionsClient.TransactionCreatedBy` (a class)
+  - `UPSReferenceFields` → `TransactionsClient.UPSReferenceFields` (a class)
+- No longer public, so a project cannot call them: `AddressOf(…)`, `BuyLabel(…)`, `LabelFrom(…)`. They are the package's own now.
+- Published tools, actions and actors keep their names: what calls them by name is unchanged.
+- No longer public: `TrackWithShippo(…)`, now `ShippoDelivery`'s own (ask `ShippoDelivery.Track(…)`); `ShippoDelivery.Ship(…)` buys a label.
+- `Track` and `TrackingStatus`, Shippo's tracking answer, stay types of their own in `Osysharp.Carriers.Shippo.Tracking`; `ShippoOption` stays a type of its own.
+- A project moves when it bumps the kit: `use Osysharp.Carriers.Shippo@2;`, then the calls above.

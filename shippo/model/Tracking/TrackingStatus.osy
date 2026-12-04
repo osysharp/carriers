@@ -1,0 +1,22 @@
+namespace Osysharp.Carriers.Shippo.Tracking;
+
+/// Wire shape.
+public class TrackingStatus {
+  [ExternalName("location")]
+  public TrackingClient.TrackingStatusLocation? Location;
+  [ExternalName("object_created")]
+  public DateTime ObjectCreated;
+  [ExternalName("object_id")]
+  public string ObjectId;
+  [ExternalName("object_updated")]
+  public DateTime ObjectUpdated;
+  /// One of: `UNKNOWN`, `PRE_TRANSIT`, `TRANSIT`, `DELIVERED`, `RETURNED`, `FAILURE`.
+  [ExternalName("status")]
+  public string Status;
+  [ExternalName("substatus")]
+  public TrackingClient.TrackingStatusSubstatus? Substatus;
+  [ExternalName("status_date")]
+  public DateTime? StatusDate;
+  [ExternalName("status_details")]
+  public string StatusDetails;
+}

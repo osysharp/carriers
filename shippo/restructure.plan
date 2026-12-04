@@ -1,0 +1,123 @@
+# restructure.plan — Osysharp.Carriers.Shippo
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 38 declarations: 32 given a home (0 as instance members, 0 beside their type), 0 tied, 0 with no home, 6 stay.
+# names: 5 renamed, 0 need a name, 27 keep theirs.
+
+## docs — 1 page read, 2 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+README.md
+# left untouched, does not parse as Osy#: README.md:15
+# left untouched, does not parse as Osy#: README.md:20
+
+## homes — name, kind, home, as; why; how many references name it
+AddressOf                                 function  -> TransactionsClient  static              # returns its type · 2 references in 1 file
+Alcohol                                   class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+Billing                                   class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+BuyLabel                                  function  -> TransactionsClient  static              # names it most · 2 references in 1 file
+COD                                       class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+CreateTransactionInput                    class     -> TransactionsClient  nested class        # its users · 2 references in 2 files
+CustomerReference                         class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+DangerousGoodsObject                      class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+DepartmentNumber                          class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+DryIce                                    class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+Insurance                                 class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+InvoiceNumber                             class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+LabelFrom                                 function  -> TransactionsClient  static              # its users · 1 reference in 1 file
+PoNumber                                  class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+ResponseMessage                           class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+RmaNumber                                 class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+ServiceLevelWithParent                    class     -> TrackingClient      nested class        # pinned · 1 reference in 1 file
+ServiceLevelWithParentParentServicelevel  class     -> TrackingClient      nested class        # pinned · 1 reference in 1 file
+ShipmentCreateRequest                     class     -> TransactionsClient  nested class        # its users · 2 references in 2 files
+ShipmentExtra                             class     -> TransactionsClient  nested class        # its users · 2 references in 2 files
+ShippoAddressJson                         class     -> TransactionsClient  nested class        # its users · 2 references in 1 file
+ShippoCustomsItemJson                     class     -> TransactionsClient  nested class        # its users · 2 references in 1 file
+ShippoCustomsJson                         class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+ShippoExporterJson                        class     -> TransactionsClient  nested class        # its users · 2 references in 1 file
+ShippoParcelJson                          class     -> TransactionsClient  nested class        # its users · 2 references in 1 file
+TrackingStatusFromLocation                class     -> TrackingClient      nested class        # pinned · 1 reference in 1 file
+TrackingStatusLocation                    class     -> TrackingClient      nested class        # pinned · 1 reference in 1 file
+TrackingStatusSubstatus                   class     -> TrackingClient      nested class        # pinned · 1 reference in 1 file
+TrackingStatusToLocation                  class     -> TrackingClient      nested class        # pinned · 1 reference in 1 file
+Transaction                               class     -> TransactionsClient  nested class        # its users · 2 references in 1 file
+TransactionCreatedBy                      class     -> TransactionsClient  nested class        # its users · 1 reference in 1 file
+UPSReferenceFields                        class     -> TransactionsClient  nested class        # its users · 15 references in 1 file
+
+## files — each goes to a file of its own, named after it, beside the one it leaves (the layout: a file is about one thing)
+Track                                     class     -> model/Tracking/Track.osy           # from model/Tracking/TrackingClient.osy
+TrackingStatus                            class     -> model/Tracking/TrackingStatus.osy  # from model/Tracking/TrackingClient.osy
+
+## stays
+ShippoDelivery                            class     # a class with behaviour stays its own type
+ShippoOption                              class     # kept a type of its own: your `keep` line
+Track                                     class     # kept a type of its own: your `keep` line
+TrackingClient                            class     # a class with behaviour stays its own type
+TrackingStatus                            class     # kept a type of its own: your `keep` line
+TransactionsClient                        class     # a class with behaviour stays its own type
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads or a caller passes null, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+AddressOf
+LabelFrom
+
+## internal components — public, and drawn only by the package's own components: --apply writes `internal component` (a public component is the package's surface; draw it from an app, or name it in the package's docs, to keep it public)
+
+## pins
+pin ServiceLevelWithParent -> TrackingClient
+pin ServiceLevelWithParentParentServicelevel -> TrackingClient
+pin TrackingStatusFromLocation -> TrackingClient
+pin TrackingStatusLocation -> TrackingClient
+pin TrackingStatusSubstatus -> TrackingClient
+pin TrackingStatusToLocation -> TrackingClient
+keep ShippoOption
+keep Track
+keep TrackingStatus
+private AddressOf
+internal BuyLabel
+private LabelFrom
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.
+AddressOf                                 TransactionsClient.AddressOf                             TransactionsClient.AddressOf
+Alcohol                                   TransactionsClient.Alcohol                               TransactionsClient.Alcohol
+Billing                                   TransactionsClient.Billing                               TransactionsClient.Billing
+BuyLabel                                  TransactionsClient.BuyLabel                              TransactionsClient.BuyLabel
+COD                                       TransactionsClient.COD                                   TransactionsClient.COD
+CreateTransactionInput                    TransactionsClient.CreateTransactionInput                TransactionsClient.CreateTransactionInput
+CustomerReference                         TransactionsClient.CustomerReference                     TransactionsClient.CustomerReference
+DangerousGoodsObject                      TransactionsClient.DangerousGoodsObject                  TransactionsClient.DangerousGoodsObject
+DepartmentNumber                          TransactionsClient.DepartmentNumber                      TransactionsClient.DepartmentNumber
+DryIce                                    TransactionsClient.DryIce                                TransactionsClient.DryIce
+Insurance                                 TransactionsClient.Insurance                             TransactionsClient.Insurance
+InvoiceNumber                             TransactionsClient.InvoiceNumber                         TransactionsClient.InvoiceNumber
+LabelFrom                                 TransactionsClient.LabelFrom                             TransactionsClient.LabelFrom
+PoNumber                                  TransactionsClient.PoNumber                              TransactionsClient.PoNumber
+ResponseMessage                           TransactionsClient.ResponseMessage                       TransactionsClient.ResponseMessage
+RmaNumber                                 TransactionsClient.RmaNumber                             TransactionsClient.RmaNumber
+ServiceLevelWithParent                    TrackingClient.ServiceLevelWithParent                    TrackingClient.ServiceLevelWithParent
+ServiceLevelWithParentParentServicelevel  TrackingClient.ServiceLevelWithParentParentServicelevel  TrackingClient.ServiceLevelWithParentParentServicelevel
+ShipmentCreateRequest                     TransactionsClient.ShipmentCreateRequest                 TransactionsClient.ShipmentCreateRequest
+ShipmentExtra                             TransactionsClient.ShipmentExtra                         TransactionsClient.ShipmentExtra
+ShippoAddressJson                         TransactionsClient.ShippoAddressJson                     TransactionsClient.AddressJson                           # yours
+ShippoCustomsItemJson                     TransactionsClient.ShippoCustomsItemJson                 TransactionsClient.CustomsItemJson                       # yours
+ShippoCustomsJson                         TransactionsClient.ShippoCustomsJson                     TransactionsClient.CustomsJson                           # yours
+ShippoExporterJson                        TransactionsClient.ShippoExporterJson                    TransactionsClient.ExporterJson                          # yours
+ShippoParcelJson                          TransactionsClient.ShippoParcelJson                      TransactionsClient.ParcelJson                            # yours
+TrackingStatusFromLocation                TrackingClient.StatusFromLocation                        TrackingClient.TrackingStatusFromLocation                # yours
+TrackingStatusLocation                    TrackingClient.StatusLocation                            TrackingClient.TrackingStatusLocation                    # yours
+TrackingStatusSubstatus                   TrackingClient.StatusSubstatus                           TrackingClient.TrackingStatusSubstatus                   # yours
+TrackingStatusToLocation                  TrackingClient.StatusToLocation                          TrackingClient.TrackingStatusToLocation                  # yours
+Transaction                               TransactionsClient.Transaction                           TransactionsClient.Transaction
+TransactionCreatedBy                      TransactionsClient.TransactionCreatedBy                  TransactionsClient.TransactionCreatedBy
+UPSReferenceFields                        TransactionsClient.UPSReferenceFields                    TransactionsClient.UPSReferenceFields

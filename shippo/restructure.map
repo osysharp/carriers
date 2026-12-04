@@ -1,0 +1,36 @@
+# restructure.map — written by `osy restructure --apply`: old key -> new key, one line per moved declaration.
+# Read by the deploy and by repository checks that key by name. Keep it until the deployed move has passed them.
+Osysharp.Carriers.Shippo.Tracking.ServiceLevelWithParent -> Osysharp.Carriers.Shippo.Tracking.TrackingClient.ServiceLevelWithParent
+Osysharp.Carriers.Shippo.Tracking.ServiceLevelWithParentParentServicelevel -> Osysharp.Carriers.Shippo.Tracking.TrackingClient.ServiceLevelWithParentParentServicelevel
+Osysharp.Carriers.Shippo.Tracking.TrackingStatusFromLocation -> Osysharp.Carriers.Shippo.Tracking.TrackingClient.TrackingStatusFromLocation
+Osysharp.Carriers.Shippo.Tracking.TrackingStatusLocation -> Osysharp.Carriers.Shippo.Tracking.TrackingClient.TrackingStatusLocation
+Osysharp.Carriers.Shippo.Tracking.TrackingStatusSubstatus -> Osysharp.Carriers.Shippo.Tracking.TrackingClient.TrackingStatusSubstatus
+Osysharp.Carriers.Shippo.Tracking.TrackingStatusToLocation -> Osysharp.Carriers.Shippo.Tracking.TrackingClient.TrackingStatusToLocation
+Osysharp.Carriers.Shippo.Transactions.AddressOf -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.AddressOf
+Osysharp.Carriers.Shippo.Transactions.Alcohol -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.Alcohol
+Osysharp.Carriers.Shippo.Transactions.Billing -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.Billing
+Osysharp.Carriers.Shippo.Transactions.BuyLabel -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.BuyLabel
+Osysharp.Carriers.Shippo.Transactions.COD -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.COD
+Osysharp.Carriers.Shippo.Transactions.CreateTransactionInput -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.CreateTransactionInput
+Osysharp.Carriers.Shippo.Transactions.CustomerReference -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.CustomerReference
+Osysharp.Carriers.Shippo.Transactions.DangerousGoodsObject -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.DangerousGoodsObject
+Osysharp.Carriers.Shippo.Transactions.DepartmentNumber -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.DepartmentNumber
+Osysharp.Carriers.Shippo.Transactions.DryIce -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.DryIce
+Osysharp.Carriers.Shippo.Transactions.Insurance -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.Insurance
+Osysharp.Carriers.Shippo.Transactions.InvoiceNumber -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.InvoiceNumber
+Osysharp.Carriers.Shippo.Transactions.LabelFrom -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.LabelFrom
+Osysharp.Carriers.Shippo.Transactions.PoNumber -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.PoNumber
+Osysharp.Carriers.Shippo.Transactions.ResponseMessage -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.ResponseMessage
+Osysharp.Carriers.Shippo.Transactions.RmaNumber -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.RmaNumber
+Osysharp.Carriers.Shippo.Transactions.ShipmentCreateRequest -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.ShipmentCreateRequest
+Osysharp.Carriers.Shippo.Transactions.ShipmentExtra -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.ShipmentExtra
+Osysharp.Carriers.Shippo.Transactions.ShippoAddressJson -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.AddressJson
+Osysharp.Carriers.Shippo.Transactions.ShippoCustomsItemJson -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.CustomsItemJson
+Osysharp.Carriers.Shippo.Transactions.ShippoCustomsJson -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.CustomsJson
+Osysharp.Carriers.Shippo.Transactions.ShippoExporterJson -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.ExporterJson
+Osysharp.Carriers.Shippo.Transactions.ShippoParcelJson -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.ParcelJson
+Osysharp.Carriers.Shippo.Transactions.Transaction -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.Transaction
+Osysharp.Carriers.Shippo.Transactions.TransactionCreatedBy -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.TransactionCreatedBy
+Osysharp.Carriers.Shippo.Transactions.UPSReferenceFields -> Osysharp.Carriers.Shippo.Transactions.TransactionsClient.UPSReferenceFields
+Osysharp.Carriers.Shippo.ShippoState -> Osysharp.Carriers.Shippo.ShippoDelivery.StateOf
+Osysharp.Carriers.Shippo.Tracking.TrackWithShippo -> Osysharp.Carriers.Shippo.ShippoDelivery.StatusAt

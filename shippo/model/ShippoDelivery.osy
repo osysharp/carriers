@@ -2,25 +2,6 @@ namespace Osysharp.Carriers.Shippo;
 
 using Osysharp.Shipping;
 
-/// One way to deliver the shop offers through Shippo: a carrier's service level, at the shop's price.
-public class ShippoOption {
-  /// The shop's own id for it ("usps-priority").
-  public string Id = "";
-  public string Label = "";
-  public string Description = "";
-  /// Shippo's carrier account id (from the Shippo dashboard) and its service level token ("usps_priority").
-  public string CarrierAccount = "";
-  public string ServiceLevel = "";
-  /// Shippo's carrier token ("usps", "ups", "fedex") — what tracking asks by.
-  public string Carrier = "";
-  /// Minor units, what the customer pays.
-  public long Price = 0;
-  /// ISO 3166 alpha-2 codes it goes to. Empty: anywhere.
-  public List<string> Countries = [];
-  public int? DaysMin;
-  public int? DaysMax;
-}
-
 /// Shippo as a way to deliver, under the `Osysharp.Shipping` contract: the shop's options at the shop's prices; sending an
 /// order buys the label in one call (the shipment inline, the carrier account and service level named) and answers the
 /// tracking number, link and PDF; a parcel leaving the country carries its customs declaration; returns are labels
@@ -61,7 +42,7 @@ public class ShippoDelivery : IDeliveryProvider {
   public Shipment Ship(ShipmentRequest request) {
     var option = Options.FirstOrDefault(o => o.Id == request.OptionId);
     if (option == null) { throw new ExternalServiceException($"Shippo has no option '{request.OptionId}' in this shop's list."); }
-    return Osysharp.Carriers.Shippo.Transactions.BuyLabel(ApiKey, option.CarrierAccount, option.ServiceLevel, request.SendFrom ?? Sender, SenderRegion, request.To,
+    return TransactionsClient.BuyLabel(ApiKey, option.CarrierAccount, option.ServiceLevel, request.SendFrom ?? Sender, SenderRegion, request.To,
       request.WeightGrams, request.Customs, request.ExporterId, CustomsSigner, request.Reference, false, request.MinimumAge);
   }
 
@@ -69,7 +50,7 @@ public class ShippoDelivery : IDeliveryProvider {
   public ReturnShipment? BookReturn(ReturnShipmentRequest request) {
     var option = Options.FirstOrDefault(o => o.Id == request.OriginalOptionId) ?? Options.FirstOrDefault();
     if (option == null) { return null; }
-    var s = Osysharp.Carriers.Shippo.Transactions.BuyLabel(ApiKey, option.CarrierAccount, option.ServiceLevel, Sender, SenderRegion, request.From,
+    var s = TransactionsClient.BuyLabel(ApiKey, option.CarrierAccount, option.ServiceLevel, Sender, SenderRegion, request.From,
       request.WeightGrams, [], "", CustomsSigner, request.Reference, true);
     return new ReturnShipment { TrackingNumber = s.TrackingNumber, TrackingUrl = s.TrackingUrl, Label = s.Label };
   }
@@ -85,7 +66,7 @@ public class ShippoDelivery : IDeliveryProvider {
   public Osysharp.Shipping.TrackingStatus Track(string trackingNumber) {
     var last = new Osysharp.Shipping.TrackingStatus { State = DeliveryState.Booked };
     foreach (var carrier in Options.Select(o => o.Carrier).Where(c => c != "").Distinct().ToList()) {
-      var status = Osysharp.Carriers.Shippo.Tracking.TrackWithShippo(ApiKey, carrier, trackingNumber);
+      var status = StatusAt(ApiKey, carrier, trackingNumber);
       if (status != null) { return status; }
     }
     return last;
@@ -95,13 +76,23 @@ public class ShippoDelivery : IDeliveryProvider {
   public List<DeliveryEvent> HandleEvent(string body, Dictionary<string, string> headers) {
     throw new ExternalServiceException("Shippo's events are not admitted here: they carry no signature. The shop asks `Track` instead.");
   }
-}
 
-/// Shippo's `tracking_status.status`, in the contract's words.
-public DeliveryState ShippoState(string status) {
-  if (status == "DELIVERED") { return DeliveryState.Delivered; }
-  if (status == "TRANSIT") { return DeliveryState.InTransit; }
-  if (status == "RETURNED") { return DeliveryState.Returned; }
-  if (status == "FAILURE") { return DeliveryState.Exception; }
-  return DeliveryState.Booked;   // PRE_TRANSIT, UNKNOWN
+  /// Shippo's `tracking_status.status`, in the contract's words.
+  public static DeliveryState StateOf(string status) {
+    if (status == "DELIVERED") { return DeliveryState.Delivered; }
+    if (status == "TRANSIT") { return DeliveryState.InTransit; }
+    if (status == "RETURNED") { return DeliveryState.Returned; }
+    if (status == "FAILURE") { return DeliveryState.Exception; }
+    return DeliveryState.Booked;   // PRE_TRANSIT, UNKNOWN
+  }
+
+  /// The status `carrier` gives `trackingNumber`, or null when that carrier does not know it.
+  private static Osysharp.Shipping.TrackingStatus? StatusAt(string apiKey, string carrier, string trackingNumber) {
+    try {
+      var t = new TrackingClient { ApiKey = apiKey }.GetTrack(trackingNumber, carrier, null);
+      if (t.TrackingStatus == null || t.TrackingStatus.Status == "UNKNOWN") { return null; }
+      return new Osysharp.Shipping.TrackingStatus { State = StateOf(t.TrackingStatus.Status), Description = t.TrackingStatus.StatusDetails };
+    }
+    catch (ExternalServiceException) { return null; }
+  }
 }

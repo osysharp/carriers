@@ -1,0 +1,29 @@
+namespace Osysharp.Carriers.Shippo.Tracking;
+
+/// Wire shape.
+public class Track {
+  [ExternalName("address_from")]
+  public TrackingClient.TrackingStatusFromLocation? AddressFrom;
+  [ExternalName("address_to")]
+  public TrackingClient.TrackingStatusToLocation? AddressTo;
+  [ExternalName("carrier")]
+  public string Carrier;
+  [ExternalName("eta")]
+  public DateTime? Eta;
+  [ExternalName("messages")]
+  public string[] Messages;
+  [ExternalName("metadata")]
+  public string? Metadata;
+  [ExternalName("original_eta")]
+  public DateTime? OriginalEta;
+  [ExternalName("servicelevel")]
+  public TrackingClient.ServiceLevelWithParent? Servicelevel;
+  [ExternalName("tracking_history")]
+  public TrackingStatus[] TrackingHistory;
+  [ExternalName("tracking_number")]
+  public string TrackingNumber;
+  [ExternalName("tracking_status")]
+  public TrackingStatus? TrackingStatus;
+  [ExternalName("transaction")]
+  public string? Transaction;
+}
