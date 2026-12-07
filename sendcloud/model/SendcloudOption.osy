@@ -1,0 +1,22 @@
+namespace Osysharp.Carriers.Sendcloud;
+
+/// One way to deliver that the shop offers through Sendcloud: a carrier's shipping option, at the shop's price.
+public class SendcloudOption {
+  /// The shop's own id for it — stored with each order ("dhl", "dpd-home").
+  public string Id = "";
+  /// What the customer chooses — "DHL Parcel", "DPD to your door".
+  public string Label = "";
+  public string Description = "";
+  /// Sendcloud's shipping option code, from the panel or `POST /shipping-options` — "dhl_de:parcel/home".
+  public string Code = "";
+  /// Minor units, what the customer pays.
+  public long Price = 0;
+  /// ISO 3166 alpha-2 codes it goes to. Empty: anywhere.
+  public List<string> Countries = [];
+  public int? DaysMin;
+  public int? DaysMax;
+  /// The age this option's carrier checks at the door (Sendcloud's `age_check` functionality: 16 or 18), 0 for none.
+  /// In Sendcloud the check is part of the shipping option itself, so a shop selling goods with an age lists an option
+  /// whose code carries it — and a parcel that needs a check is never booked on one that does not.
+  public int AgeCheck = 0;
+}

@@ -93,9 +93,9 @@ void tracking_reads_the_newest_phase_in_the_contracts_words() {
   var status = Carrier().Track("3SABC123");
   Assert.Equal(DeliveryState.Delivered, status.State);
   Assert.Equal("Parcel has been delivered", status.Description);
-  Assert.Equal(DeliveryState.ReadyForPickup, SendcloudState("pup", "none"));
-  Assert.Equal(DeliveryState.Returned, SendcloudState("none", "returned_sender"));
-  Assert.Equal(DeliveryState.InTransit, SendcloudState("in_delivery", "none"));
+  Assert.Equal(DeliveryState.ReadyForPickup, SendcloudDelivery.StateOf("pup", "none"));
+  Assert.Equal(DeliveryState.Returned, SendcloudDelivery.StateOf("none", "returned_sender"));
+  Assert.Equal(DeliveryState.InTransit, SendcloudDelivery.StateOf("in_delivery", "none"));
 }
 
 [Test]

@@ -2,27 +2,6 @@ namespace Osysharp.Carriers.Sendcloud;
 
 using Osysharp.Shipping;
 
-/// One way to deliver that the shop offers through Sendcloud: a carrier's shipping option, at the shop's price.
-public class SendcloudOption {
-  /// The shop's own id for it — stored with each order ("dhl", "dpd-home").
-  public string Id = "";
-  /// What the customer chooses — "DHL Parcel", "DPD to your door".
-  public string Label = "";
-  public string Description = "";
-  /// Sendcloud's shipping option code, from the panel or `POST /shipping-options` — "dhl_de:parcel/home".
-  public string Code = "";
-  /// Minor units, what the customer pays.
-  public long Price = 0;
-  /// ISO 3166 alpha-2 codes it goes to. Empty: anywhere.
-  public List<string> Countries = [];
-  public int? DaysMin;
-  public int? DaysMax;
-  /// The age this option's carrier checks at the door (Sendcloud's `age_check` functionality: 16 or 18), 0 for none.
-  /// In Sendcloud the check is part of the shipping option itself, so a shop selling goods with an age lists an option
-  /// whose code carries it — and a parcel that needs a check is never booked on one that does not.
-  public int AgeCheck = 0;
-}
-
 /// Sendcloud as a way to deliver, under the `Osysharp.Shipping` contract. It offers the carriers' options the shop
 /// lists, at the shop's prices; sending an order announces the parcel with Sendcloud and answers its tracking number,
 /// link and PDF label; a parcel leaving the EU carries its customs lines. Returns, pickups and tracking go through the
@@ -74,12 +53,12 @@ public class SendcloudDelivery : IDeliveryProvider {
       throw new ExternalServiceException($"This parcel may only be handed to someone {request.MinimumAge} or older, and '{option.Label}' "
         + "checks no age at the door. List a Sendcloud option whose code carries an age check (AgeCheck) and send it with that.");
     }
-    return Osysharp.Carriers.Sendcloud.Shipments.AnnounceWithSendcloud(PublicKey, SecretKey, Test ? "sendcloud:letter" : option.Code, request.SendFrom ?? Sender, request);
+    return Osysharp.Carriers.Sendcloud.Shipments.ShipmentsClient.Announce(PublicKey, SecretKey, Test ? "sendcloud:letter" : option.Code, request.SendFrom ?? Sender, request);
   }
 
   public ReturnShipment? BookReturn(ReturnShipmentRequest request) {
     if (ReturnCode == "" && !Test) { return null; }
-    return Osysharp.Carriers.Sendcloud.Returns.ReturnWithSendcloud(PublicKey, SecretKey, Test ? "sendcloud:letterreturn" : ReturnCode, Sender, request);
+    return Osysharp.Carriers.Sendcloud.Returns.ReturnsClient.Announce(PublicKey, SecretKey, Test ? "sendcloud:letterreturn" : ReturnCode, Sender, request);
   }
 
   public bool MakesLabels() { return true; }
@@ -88,11 +67,11 @@ public class SendcloudDelivery : IDeliveryProvider {
 
   public PickupBooking? BookPickup(PickupRequest request) {
     if (PickupCarrier == "") { return null; }
-    return Osysharp.Carriers.Sendcloud.Pickups.PickupWithSendcloud(PublicKey, SecretKey, PickupCarrier, request.SendFrom ?? Sender, request);
+    return Osysharp.Carriers.Sendcloud.Pickups.PickupsClient.Book(PublicKey, SecretKey, PickupCarrier, request.SendFrom ?? Sender, request);
   }
 
   public TrackingStatus Track(string trackingNumber) {
-    return Osysharp.Carriers.Sendcloud.Tracking.TrackWithSendcloud(PublicKey, SecretKey, trackingNumber);
+    return Osysharp.Carriers.Sendcloud.Tracking.ParcelTrackingClient.StatusOf(PublicKey, SecretKey, trackingNumber);
   }
 
   /// A parcel event from Sendcloud's event subscriptions. Admitted only with the configured bearer token — the v3
@@ -102,21 +81,52 @@ public class SendcloudDelivery : IDeliveryProvider {
     if (EventToken == "" || !Crypto.FixedTimeEquals(auth, "Bearer " + EventToken)) {
       throw new ExternalServiceException("This event was not sent by Sendcloud's connection: its token does not match.");
     }
-    return Osysharp.Carriers.Sendcloud.Tracking.SendcloudEvents(body);
+    return Osysharp.Carriers.Sendcloud.SendcloudDelivery.EventsIn(body);
   }
 
+
+  /// Sendcloud's `phase` (and `exception`), in the contract's words — the same vocabulary in tracking and in events.
+  public static DeliveryState StateOf(string? phase, string? exception) {
+    var p = phase ?? "";
+    if (p == "delivered" || p == "delivery_forced") { return DeliveryState.Delivered; }
+    if (p == "pup") { return DeliveryState.ReadyForPickup; }
+    if (p == "none" && (exception ?? "") == "returned_sender") { return DeliveryState.Returned; }
+    if (p == "none" || p == "cancelled") { return DeliveryState.Exception; }
+    if (p == "" || p == "no_label" || p == "announcing" || p == "announced" || p == "ready_to_send" || p == "labelled" || p == "unknown") {
+      return DeliveryState.Booked;
+    }
+    return DeliveryState.InTransit;   // dropped, accepted, sorted, in_transit, customs, in_delivery, attempted
+  }
+
+  /// One `parcels.event.created` delivery, read.
+  public class EventParcel {
+    [ExternalName("tracking_number")] public string? TrackingNumber;
+    [ExternalName("order_number")] public string? OrderNumber;
+  }
+
+  public class EventDetail {
+    [ExternalName("phase")] public string? Phase;
+    [ExternalName("exception")] public string? Exception;
+    [ExternalName("description")] public string? Description;
+  }
+
+  public class EventData {
+    [ExternalName("parcel")] public EventParcel? Parcel;
+    [ExternalName("event")] public EventDetail? Event;
+  }
+
+  public class EventBody {
+    [ExternalName("event_type")] public string EventType = "";
+    [ExternalName("data")] public EventData? Data;
+  }
+
+  internal static List<DeliveryEvent> EventsIn(string body) {
+    var e = JsonSerializer.Deserialize<EventBody>(body);
+    if (e.EventType != "parcels.event.created" || e.Data?.Parcel == null || e.Data.Event == null) { return []; }
+    return [ new DeliveryEvent { TrackingNumber = e.Data.Parcel.TrackingNumber ?? "", Reference = e.Data.Parcel.OrderNumber ?? "",
+                                 State = Osysharp.Carriers.Sendcloud.SendcloudDelivery.StateOf(e.Data.Event.Phase, e.Data.Event.Exception),
+                                 Description = e.Data.Event.Description ?? "" } ];
+  }
 }
 
 
-/// Sendcloud's `phase` (and `exception`), in the contract's words — the same vocabulary in tracking and in events.
-public DeliveryState SendcloudState(string? phase, string? exception) {
-  var p = phase ?? "";
-  if (p == "delivered" || p == "delivery_forced") { return DeliveryState.Delivered; }
-  if (p == "pup") { return DeliveryState.ReadyForPickup; }
-  if (p == "none" && (exception ?? "") == "returned_sender") { return DeliveryState.Returned; }
-  if (p == "none" || p == "cancelled") { return DeliveryState.Exception; }
-  if (p == "" || p == "no_label" || p == "announcing" || p == "announced" || p == "ready_to_send" || p == "labelled" || p == "unknown") {
-    return DeliveryState.Booked;
-  }
-  return DeliveryState.InTransit;   // dropped, accepted, sorted, in_transit, customs, in_delivery, attempted
-}

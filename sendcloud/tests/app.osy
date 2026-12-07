@@ -1,7 +1,7 @@
 // The producer's test project for Osysharp.Carriers.Sendcloud — every call to Sendcloud is stubbed.
 app SendcloudKitTests {
   tests "**/*.test.osy";
-  use Osysharp.Carriers.Sendcloud@0 { egress "panel.sendcloud.sc"; }
+  use Osysharp.Carriers.Sendcloud@1 { egress "panel.sendcloud.sc"; }
   use Osysharp.Shipping@0;
   use Osysharp.Http;
 }

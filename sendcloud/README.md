@@ -17,7 +17,7 @@ lists it beside any other way to deliver.
 
 ```osy
 // app.osy
-use Osysharp.Carriers.Sendcloud@0 { egress "panel.sendcloud.sc"; }
+use Osysharp.Carriers.Sendcloud@1 { egress "panel.sendcloud.sc"; }
 ```
 
 ```osy
@@ -35,10 +35,21 @@ does not charge for — Sendcloud has no sandbox.
 
 ## How it is built
 
-`model/api/` is Sendcloud's own API, **generated with `osy import-api`** from its published OpenAPI specs
-(`https://sendcloud.dev/.openapi/v3/<area>/openapi.yaml`), one namespace per area — shipments, returns, pickups,
-tracking, documents — and ordinary source from then on. `SendcloudDelivery` and four small adapters map the delivery
-contract onto it.
+Sendcloud's own API is **generated with `osy import-api`** from its published OpenAPI specs
+(`https://sendcloud.dev/.openapi/v3/<area>/openapi.yaml`), one namespace and folder per area, and ordinary source from
+then on. Each area has its client, and the shapes it sends and answers are classes of that client:
+
+| Folder | Client | Its shapes, and the call `SendcloudDelivery` makes through it |
+|---|---|---|
+| `model/Shipments/` | `ShipmentsClient` | `ShipmentsClient.Request.osy` (what is sent: `ShipmentsClient.ShipWith`, `.Weight`, `.CustomsInformation`…), `ShipmentsClient.Response.osy` (what comes back); `Announce`, which books a parcel |
+| `model/Returns/` | `ReturnsClient` | `ReturnsClient.Wire.osy`; `Announce`, which books a return |
+| `model/Pickups/` | `PickupsClient` | its shapes; `Book`, which books a pickup |
+| `model/Tracking/` | `ParcelTrackingClient` | its shapes; `StatusOf`, a parcel's status in the contract's words |
+| `model/Documents/` | `ParcelDocumentsClient` | the label of a return |
+
+`SendcloudDelivery` maps the delivery contract onto them. `SendcloudDelivery.StateOf(phase, exception)` reads Sendcloud's
+phase in the contract's words, for tracking and events alike; the events Sendcloud sends are read as
+`SendcloudDelivery.EventBody`. `SendcloudOption` is one way to deliver that the shop lists.
 
 ⚑ **The tests run against a stubbed Sendcloud**, and every request and answer in them follows the published specs.
 Two things the specs leave open are settled here: a return answers only its ids (the label is fetched from the

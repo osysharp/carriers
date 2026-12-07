@@ -1,0 +1,239 @@
+# restructure.plan — Osysharp.Carriers.Sendcloud
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 90 declarations: 83 given a home (0 as instance members, 0 beside their type), 0 tied, 0 with no home, 7 stay.
+# names: 15 renamed, 2 need a name, 66 keep theirs.
+
+## docs — 1 page read, 2 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+README.md
+# left untouched, does not parse as Osy#: README.md:19
+# left untouched, does not parse as Osy#: README.md:24
+
+## homes — name, kind, home, as; why; how many references name it
+Address                                         class     -> ReturnsClient       nested class        # pinned · 4 references in 2 files
+AddressWithRequiredFields                       class     -> ShipmentsClient     nested class        # its users · 4 references in 2 files
+AnnounceWithSendcloud                           function  -> ShipmentsClient     static              # names it most · 1 reference in 1 file
+BasePickupItem                                  class     -> PickupsClient       nested class        # its users · 3 references in 2 files
+CarrierShippingFunctionalities                  class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+CpscCertification                               class     -> ShipmentsClient     nested class        # its users · 2 references in 1 file
+CpscCertification                               class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+CreateAndAnnounceShipmentSynchronouslyEnvelope  class     -> ShipmentsClient     nested class        # its one caller · 1 reference in 1 file
+CreatePickupEnvelope                            class     -> PickupsClient       nested class        # its one caller · 1 reference in 1 file
+CreatePickupInput                               class     -> PickupsClient       nested class        # its users · 2 references in 2 files
+CreatePickupInputTimeSlotsItem                  class     -> PickupsClient       nested class        # its users · 2 references in 2 files
+CreatePickupResult                              class     -> PickupsClient       nested class        # its users · 2 references in 1 file
+CreatePickupResultTimeSlotsItem                 class     -> PickupsClient       nested class        # its users · 1 reference in 1 file
+CreateReturnSynchronouslyInput                  class     -> ReturnsClient       nested class        # pinned · 2 references in 2 files
+CreateReturnSynchronouslyResult                 class     -> ReturnsClient       nested class        # its users · 2 references in 1 file
+CustomsInformation                              class     -> ShipmentsClient     nested class        # its users · 3 references in 2 files
+CustomsInformationImporterOfRecord              class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+CustomsInformationTaxNumbers                    class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+DangerousGoods                                  class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+DangerousGoods                                  class     -> ShipmentsClient     nested class        # its users · 2 references in 1 file
+DangerousGoods                                  class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+DeliveryDates                                   class     -> ShipmentsClient     nested class        # its users · 2 references in 1 file
+Dimension                                       class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+Documents                                       class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+ErrorObject                                     class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+ErrorObjectLinks                                class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+ErrorObjectSource                               class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+FedexOriginDetail                               class     -> PickupsClient       nested class        # its users · 2 references in 1 file
+InsuredValuePrice                               class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+LabelDetails                                    class     -> ShipmentsClient     nested class        # its users · 3 references in 2 files
+ParcelCommon                                    class     -> ShipmentsClient     nested class        # its users · 2 references in 2 files
+ParcelCommonParcelItemsItem                     class     -> ShipmentsClient     nested class        # its users · 3 references in 2 files
+ParcelCustomsInformation                        class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+ParcelCustomsInformationImporterOfRecord        class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+ParcelCustomsInformationReturnData              class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+ParcelCustomsInformationTaxNumbers              class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+ParcelDetailResponse                            class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+ParcelEventResponse                             class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+ParcelItemReturnsCreate                         class     -> ReturnsClient       nested class        # pinned · 1 reference in 1 file
+ParcelItemWithSourceId                          class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+ParcelTrackingAddress                           class     -> ParcelTrackingClient nested class        # its users · 2 references in 1 file
+ParcelTrackingResponse                          class     -> ParcelTrackingClient nested class        # its users · 2 references in 1 file
+PickupAddress                                   class     -> PickupsClient       nested class        # its users · 3 references in 2 files
+PickupWithSendcloud                             function  -> PickupsClient       static              # names it most · 1 reference in 1 file
+PriceWithAnyCurrency                            class     -> ReturnsClient       nested class        # pinned · 3 references in 1 file
+RequiredPrice                                   class     -> ReturnsClient       nested class        # pinned · 4 references in 1 file
+RequiredPrice                                   class     -> ShipmentsClient     nested class        # its users · 12 references in 2 files
+RequiredPrice                                   class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+ReturnWithSendcloud                             function  -> ReturnsClient       static              # pinned · 1 reference in 1 file
+SendcloudAmount                                 function  -> ShipmentsClient     static              # pinned · 2 references in 1 file
+SendcloudEventBody                              class     -> SendcloudDelivery   nested class        # its users · 1 reference in 1 file
+SendcloudEventData                              class     -> SendcloudDelivery   nested class        # its users · 1 reference in 1 file
+SendcloudEventDetail                            class     -> SendcloudDelivery   nested class        # its users · 1 reference in 1 file
+SendcloudEventParcel                            class     -> SendcloudDelivery   nested class        # its users · 1 reference in 1 file
+SendcloudEvents                                 function  -> SendcloudDelivery   static              # pinned · 1 reference in 1 file
+SendcloudKilograms                              function  -> ShipmentsClient     static              # pinned · 2 references in 2 files
+SendcloudState                                  function  -> SendcloudDelivery   static              # pinned · 5 references in 2 files
+ServicePointRequest                             class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+ServicePointResponse                            class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+ShipWith                                        class     -> ReturnsClient       nested class        # pinned · 2 references in 2 files
+ShipWith                                        class     -> ShipmentsClient     nested class        # its users · 3 references in 2 files
+ShipWith                                        class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+ShipmentRequestSyncAnnounceInput                class     -> ShipmentsClient     nested class        # its users · 2 references in 2 files
+ShipmentRequestSyncAnnounceInputFromAddress     class     -> ShipmentsClient     nested class        # its users · 2 references in 2 files
+ShippingOptionCodeProperties                    class     -> ShipmentsClient     nested class        # its users · 2 references in 2 files
+ShippingOptionCodeProperties                    class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+Status                                          class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+StrDimensions                                   class     -> ShipmentsClient     nested class        # its users · 2 references in 1 file
+StrWeight                                       class     -> PickupsClient       nested class        # its users · 5 references in 2 files
+StrWeight                                       class     -> ShipmentsClient     nested class        # its users · 3 references in 2 files
+SyncParcelsArrayResponse                        class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+SyncParcelsArrayResponseAdditionalCarrierData   class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+SyncParcelsArrayResponseParcelItemsItem         class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+SyncShipmentResponse                            class     -> ShipmentsClient     nested class        # its users · 2 references in 1 file
+SyncShipmentResponseCarrier                     class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+TaxNumber                                       class     -> ReturnsClient       nested class        # pinned · 3 references in 1 file
+TaxNumber                                       class     -> ShipmentsClient     nested class        # its users · 3 references in 1 file
+TrackWithSendcloud                              function  -> ParcelTrackingClient static              # names it most · 1 reference in 1 file
+TrackingNumberResponse                          class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+TrackingNumbers                                 class     -> ShipmentsClient     nested class        # its users · 1 reference in 1 file
+Weight                                          class     -> ReturnsClient       nested class        # pinned · 3 references in 2 files
+Weight                                          class     -> ShipmentsClient     nested class        # its users · 3 references in 2 files
+Weight                                          class     -> ParcelTrackingClient nested class        # its users · 1 reference in 1 file
+
+## stays
+ParcelDocumentsClient                           class     # a class with behaviour stays its own type
+ParcelTrackingClient                            class     # a class with behaviour stays its own type
+PickupsClient                                   class     # a class with behaviour stays its own type
+ReturnsClient                                   class     # a class with behaviour stays its own type
+SendcloudDelivery                               class     # a class with behaviour stays its own type
+SendcloudOption                                 class     # kept a type of its own: your `keep` line
+ShipmentsClient                                 class     # a class with behaviour stays its own type
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads or a caller passes null, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+SendcloudAmount
+SendcloudEvents
+
+## internal components — public, and drawn only by the package's own components: --apply writes `internal component` (a public component is the package's surface; draw it from an app, or name it in the package's docs, to keep it public)
+
+## pins
+pin Address -> ReturnsClient
+pin CarrierShippingFunctionalities -> ReturnsClient
+pin CreateReturnSynchronouslyInput -> ReturnsClient
+pin DangerousGoods -> ReturnsClient
+pin Dimension -> ReturnsClient
+pin InsuredValuePrice -> ReturnsClient
+pin ParcelCustomsInformation -> ReturnsClient
+pin ParcelCustomsInformationImporterOfRecord -> ReturnsClient
+pin ParcelCustomsInformationReturnData -> ReturnsClient
+pin ParcelCustomsInformationTaxNumbers -> ReturnsClient
+pin ParcelItemReturnsCreate -> ReturnsClient
+pin PriceWithAnyCurrency -> ReturnsClient
+pin RequiredPrice -> ReturnsClient
+pin ReturnWithSendcloud -> ReturnsClient
+pin SendcloudAmount -> ShipmentsClient
+pin SendcloudEvents -> SendcloudDelivery
+pin SendcloudKilograms -> ShipmentsClient
+pin SendcloudState -> SendcloudDelivery
+pin ShipWith -> ReturnsClient
+pin TaxNumber -> ReturnsClient
+pin Weight -> ReturnsClient
+keep SendcloudOption
+internal AnnounceWithSendcloud
+internal PickupWithSendcloud
+internal ReturnWithSendcloud
+internal SendcloudAmount
+internal SendcloudEvents
+internal SendcloudKilograms
+internal TrackWithSendcloud
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.
+Address                                         ReturnsClient.Address                                           ReturnsClient.Address
+AddressWithRequiredFields                       ShipmentsClient.AddressWithRequiredFields                       ShipmentsClient.AddressWithRequiredFields
+AnnounceWithSendcloud                           ShipmentsClient.AnnounceWithSendcloud                           ShipmentsClient.Announce                                        # yours
+BasePickupItem                                  PickupsClient.BasePickupItem                                    PickupsClient.BasePickupItem
+CarrierShippingFunctionalities                  ReturnsClient.CarrierShippingFunctionalities                    ReturnsClient.CarrierShippingFunctionalities
+CpscCertification                               ShipmentsClient.CpscCertification                               ShipmentsClient.CpscCertification
+CpscCertification                               ParcelTrackingClient.CpscCertification                          ParcelTrackingClient.CpscCertification
+CreateAndAnnounceShipmentSynchronouslyEnvelope  ShipmentsClient.CreateAndAnnounceShipmentSynchronouslyEnvelope  ShipmentsClient.CreateAndAnnounceShipmentSynchronouslyEnvelope
+CreatePickupEnvelope                            PickupsClient.CreatePickupEnvelope                              PickupsClient.CreatePickupEnvelope
+CreatePickupInput                               PickupsClient.CreatePickupInput                                 PickupsClient.CreatePickupInput
+CreatePickupInputTimeSlotsItem                  PickupsClient.CreatePickupInputTimeSlotsItem                    PickupsClient.CreatePickupInputTimeSlotsItem
+CreatePickupResult                              PickupsClient.CreatePickupResult                                PickupsClient.CreatePickupResult
+CreatePickupResultTimeSlotsItem                 PickupsClient.CreatePickupResultTimeSlotsItem                   PickupsClient.CreatePickupResultTimeSlotsItem
+CreateReturnSynchronouslyInput                  ReturnsClient.CreateReturnSynchronouslyInput                    ReturnsClient.CreateReturnSynchronouslyInput
+CreateReturnSynchronouslyResult                 ReturnsClient.CreateReturnSynchronouslyResult                   ReturnsClient.CreateReturnSynchronouslyResult
+CustomsInformation                              ShipmentsClient.CustomsInformation                              ShipmentsClient.CustomsInformation
+CustomsInformationImporterOfRecord              ShipmentsClient.CustomsInformationImporterOfRecord              ShipmentsClient.CustomsInformationImporterOfRecord
+CustomsInformationTaxNumbers                    ShipmentsClient.CustomsInformationTaxNumbers                    ShipmentsClient.CustomsInformationTaxNumbers
+DangerousGoods                                  ReturnsClient.DangerousGoods                                    ReturnsClient.DangerousGoods
+DangerousGoods                                  ShipmentsClient.DangerousGoods                                  ShipmentsClient.DangerousGoods
+DangerousGoods                                  ParcelTrackingClient.DangerousGoods                             ParcelTrackingClient.DangerousGoods
+DeliveryDates                                   ShipmentsClient.DeliveryDates                                   ShipmentsClient.DeliveryDates
+Dimension                                       ReturnsClient.Dimension                                         ReturnsClient.Dimension
+Documents                                       ShipmentsClient.Documents                                       ShipmentsClient.Documents
+ErrorObject                                     ShipmentsClient.ErrorObject                                     ShipmentsClient.ErrorObject
+ErrorObjectLinks                                ShipmentsClient.ErrorObjectLinks                                ShipmentsClient.ErrorObjectLinks
+ErrorObjectSource                               ShipmentsClient.ErrorObjectSource                               ShipmentsClient.ErrorObjectSource
+FedexOriginDetail                               PickupsClient.FedexOriginDetail                                 PickupsClient.FedexOriginDetail
+InsuredValuePrice                               ReturnsClient.InsuredValuePrice                                 ReturnsClient.InsuredValuePrice
+LabelDetails                                    ShipmentsClient.LabelDetails                                    ShipmentsClient.LabelDetails
+ParcelCommon                                    ShipmentsClient.ParcelCommon                                    ShipmentsClient.ParcelCommon
+ParcelCommonParcelItemsItem                     ShipmentsClient.ParcelCommonParcelItemsItem                     ShipmentsClient.ParcelCommonParcelItemsItem
+ParcelCustomsInformation                        ReturnsClient.ParcelCustomsInformation                          ReturnsClient.ParcelCustomsInformation
+ParcelCustomsInformationImporterOfRecord        ReturnsClient.ParcelCustomsInformationImporterOfRecord          ReturnsClient.ParcelCustomsInformationImporterOfRecord
+ParcelCustomsInformationReturnData              ReturnsClient.ParcelCustomsInformationReturnData                ReturnsClient.ParcelCustomsInformationReturnData
+ParcelCustomsInformationTaxNumbers              ReturnsClient.ParcelCustomsInformationTaxNumbers                ReturnsClient.ParcelCustomsInformationTaxNumbers
+ParcelDetailResponse                            ParcelTrackingClient.DetailResponse                             ParcelTrackingClient.DetailResponse
+ParcelEventResponse                             ParcelTrackingClient.EventResponse                              ParcelTrackingClient.EventResponse
+ParcelItemReturnsCreate                         ReturnsClient.ParcelItemReturnsCreate                           ReturnsClient.ParcelItemReturnsCreate
+ParcelItemWithSourceId                          ParcelTrackingClient.ItemWithSourceId                           ParcelTrackingClient.ItemWithSourceId
+ParcelTrackingAddress                           ParcelTrackingClient.ParcelTrackingAddress                      ParcelTrackingClient.ParcelTrackingAddress                      # needs a name: another type's name (`Address`)
+ParcelTrackingResponse                          ParcelTrackingClient.ParcelTrackingResponse                     ParcelTrackingClient.ParcelTrackingResponse                     # needs a name: one word (candidate `Response`)
+PickupAddress                                   PickupsClient.PickupAddress                                     PickupsClient.PickupAddress
+PickupWithSendcloud                             PickupsClient.PickupWithSendcloud                               PickupsClient.Book                                              # yours
+PriceWithAnyCurrency                            ReturnsClient.PriceWithAnyCurrency                              ReturnsClient.PriceWithAnyCurrency
+RequiredPrice                                   ReturnsClient.RequiredPrice                                     ReturnsClient.RequiredPrice
+RequiredPrice                                   ShipmentsClient.RequiredPrice                                   ShipmentsClient.RequiredPrice
+RequiredPrice                                   ParcelTrackingClient.RequiredPrice                              ParcelTrackingClient.RequiredPrice
+ReturnWithSendcloud                             ReturnsClient.ReturnWithSendcloud                               ReturnsClient.Announce                                          # yours
+SendcloudAmount                                 ShipmentsClient.SendcloudAmount                                 ShipmentsClient.Amount                                          # yours
+SendcloudEventBody                              SendcloudDelivery.EventBody                                     SendcloudDelivery.EventBody
+SendcloudEventData                              SendcloudDelivery.EventData                                     SendcloudDelivery.EventData
+SendcloudEventDetail                            SendcloudDelivery.EventDetail                                   SendcloudDelivery.EventDetail
+SendcloudEventParcel                            SendcloudDelivery.EventParcel                                   SendcloudDelivery.EventParcel
+SendcloudEvents                                 SendcloudDelivery.SendcloudEvents                               SendcloudDelivery.EventsIn                                      # needs a name: one word (candidate `Events`); yours
+SendcloudKilograms                              ShipmentsClient.SendcloudKilograms                              ShipmentsClient.Kilograms                                       # yours
+SendcloudState                                  SendcloudDelivery.SendcloudState                                SendcloudDelivery.StateOf                                       # needs a name: one word (candidate `State`); yours
+ServicePointRequest                             ShipmentsClient.ServicePointRequest                             ShipmentsClient.ServicePointRequest
+ServicePointResponse                            ShipmentsClient.ServicePointResponse                            ShipmentsClient.ServicePointResponse
+ShipWith                                        ReturnsClient.ShipWith                                          ReturnsClient.ShipWith
+ShipWith                                        ShipmentsClient.ShipWith                                        ShipmentsClient.ShipWith
+ShipWith                                        ParcelTrackingClient.ShipWith                                   ParcelTrackingClient.ShipWith
+ShipmentRequestSyncAnnounceInput                ShipmentsClient.ShipmentRequestSyncAnnounceInput                ShipmentsClient.ShipmentRequestSyncAnnounceInput
+ShipmentRequestSyncAnnounceInputFromAddress     ShipmentsClient.ShipmentRequestSyncAnnounceInputFromAddress     ShipmentsClient.ShipmentRequestSyncAnnounceInputFromAddress
+ShippingOptionCodeProperties                    ShipmentsClient.ShippingOptionCodeProperties                    ShipmentsClient.ShippingOptionCodeProperties
+ShippingOptionCodeProperties                    ParcelTrackingClient.ShippingOptionCodeProperties               ParcelTrackingClient.ShippingOptionCodeProperties
+Status                                          ShipmentsClient.Status                                          ShipmentsClient.Status
+StrDimensions                                   ShipmentsClient.StrDimensions                                   ShipmentsClient.StrDimensions
+StrWeight                                       PickupsClient.StrWeight                                         PickupsClient.StrWeight
+StrWeight                                       ShipmentsClient.StrWeight                                       ShipmentsClient.StrWeight
+SyncParcelsArrayResponse                        ShipmentsClient.SyncParcelsArrayResponse                        ShipmentsClient.SyncParcelsArrayResponse
+SyncParcelsArrayResponseAdditionalCarrierData   ShipmentsClient.SyncParcelsArrayResponseAdditionalCarrierData   ShipmentsClient.SyncParcelsArrayResponseAdditionalCarrierData
+SyncParcelsArrayResponseParcelItemsItem         ShipmentsClient.SyncParcelsArrayResponseParcelItemsItem         ShipmentsClient.SyncParcelsArrayResponseParcelItemsItem
+SyncShipmentResponse                            ShipmentsClient.SyncShipmentResponse                            ShipmentsClient.SyncShipmentResponse
+SyncShipmentResponseCarrier                     ShipmentsClient.SyncShipmentResponseCarrier                     ShipmentsClient.SyncShipmentResponseCarrier
+TaxNumber                                       ReturnsClient.TaxNumber                                         ReturnsClient.TaxNumber
+TaxNumber                                       ShipmentsClient.TaxNumber                                       ShipmentsClient.TaxNumber
+TrackWithSendcloud                              ParcelTrackingClient.TrackWithSendcloud                         ParcelTrackingClient.StatusOf                                   # yours
+TrackingNumberResponse                          ParcelTrackingClient.TrackingNumberResponse                     ParcelTrackingClient.TrackingNumberResponse
+TrackingNumbers                                 ShipmentsClient.TrackingNumbers                                 ShipmentsClient.TrackingNumbers
+Weight                                          ReturnsClient.Weight                                            ReturnsClient.Weight
+Weight                                          ShipmentsClient.Weight                                          ShipmentsClient.Weight
+Weight                                          ParcelTrackingClient.Weight                                     ParcelTrackingClient.Weight
